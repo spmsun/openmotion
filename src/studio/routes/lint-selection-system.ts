@@ -1,3 +1,4 @@
+import { motionHttpPaths as httpPaths } from '../../openapi/paths.ts';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { readFile } from 'node:fs/promises';
@@ -437,19 +438,21 @@ export function createStudioSystemRoutes(deps: StudioSystemRouteDeps): Hono<{ Va
     });
   });
 
-  // GET /__hyperframes_config — Studio runtime configuration descriptor.
-  app.get('/__hyperframes_config', async (c) => {
-    const projectId = c.req.query('projectId');
-    return c.json({
-      isHyperframes: true,
-      version: studioVersion,
-      mode: 'cloud-diskless',
-      diskless: true,
-      multiProject: true,
-      projectDir: projectId ? `/virtual/${projectId}` : '/virtual',
-      previewOrigin,
+  // GET /__hyperframes_config and MOTION_RUNTIME_CONFIG_ROUTE — Studio runtime descriptor.
+  for (const route of [httpPaths.legacyRuntimeConfig, httpPaths.runtimeConfig]) {
+    app.get(route, async (c) => {
+      const projectId = c.req.query('projectId');
+      return c.json({
+        isHyperframes: true,
+        version: studioVersion,
+        mode: 'cloud-diskless',
+        diskless: true,
+        multiProject: true,
+        projectDir: projectId ? `/virtual/${projectId}` : '/virtual',
+        previewOrigin,
+      });
     });
-  });
+  }
 
   // GET /api/environment/ffmpeg — Reads Redis `om:workers:render:health` heartbeat (never spawns local ffmpeg!).
   app.get('/api/environment/ffmpeg', async (c) => {
