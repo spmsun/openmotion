@@ -1,8 +1,0 @@
-{
-  "managedBy": "@openmotion/installer",
-  "installHome": "/Users/sun/Projects/OpenMotion/runtime",
-  "runtimeRoot": "/Users/sun/Projects/OpenMotion/runtime/apps/0.1.1-3ff7f52f2b0e98dc",
-  "version": "0.1.1",
-  "dataDirectory": "/Users/sun/Projects/OpenMotion/projects",
-  "host": "agents"
-}
