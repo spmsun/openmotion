@@ -138,3 +138,7 @@ web/inline-video.html
 /studio/src/motion/skill-covers/*.mp4
 /studio/src/motion/skill-covers/*.webp
 /studio/src/motion/skill-covers/*.gif
+
+# 本地运行态与项目数据（编辑器 runtime / 缓存）
+projects/
+runtime/
