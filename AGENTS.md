@@ -4,7 +4,7 @@ OpenMotion is a standalone container-first application at the repository root (s
 
 ## Project editing
 
-Follow the [project editing contract](docs/product/edit-core.md) for changes to persisted edits. Hosted Studio runs edit-core locally and submits prepared changes through the ordered project queue. Keep subsequent edits responsive while earlier receipts are outstanding. Remote MCP can run the same edit-core in the cloud. Verify identical saved results and project undo behavior.
+Follow the [project editing contract](docs/product/edit-core.md) for changes to persisted edits. Hosted Studio runs edit-core locally and submits prepared changes through the ordered project queue. Keep subsequent edits responsive while earlier receipts are outstanding. Remote MCP can run the same edit-core in the cloud. Programmatic clients can submit semantic commands. Verify identical saved results and project undo behavior.
 
 ## Local validation
 
@@ -93,7 +93,7 @@ Follow [the shared design system](docs/design-system.md#interaction-and-feedback
 - Keep hover surfaces rounded and inset with consistent padding, align icons and chevrons, and use one focus treatment per composite control while preserving visible keyboard focus.
 - Use opaque, solid theme surfaces for product UI, including menus, Popovers, tooltips, dialogs and floating controls. Match the existing shared controls; do not add frosted glass, translucent content backgrounds or background blur (`backdrop-filter`). Fix shared material recipes in `packages/design-system` rather than adding feature-local overrides. A modal scrim may dim the page with a uniform tint without blur; authored video and imported artwork remain independent content.
 - Reserve geometry for slow content with shared Skeletons and poster fallbacks. Resource errors replace their reserved content and provide recovery; do not leave indefinite loading after a known failure. Stop offscreen/background video work.
-- Verify actual opened menus, Toasts, loading/error states and narrow layouts in both themes. A component rendered in source is not evidence that it layers or behaves correctly in the browser.
+- Verify actual opened menus, Toasts, loading/error states and narrow layouts in both themes, without shifting or blocking the working area. A component rendered in source is not evidence that it layers or behaves correctly in the browser.
 
 ## Workflows and guided UX
 
